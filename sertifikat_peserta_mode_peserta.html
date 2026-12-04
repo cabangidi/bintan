@@ -215,8 +215,10 @@ const urlVerifikasiObj = new URL(window.location.origin + window.location.pathna
 urlVerifikasiObj.searchParams.set("id", idBaksos);
 urlVerifikasiObj.searchParams.set("nama", namaFinal);
 urlVerifikasiObj.searchParams.set("iduser", idUser);
-
-const linkVerifikasi = urlVerifikasiObj.toString();
+                
+const baseUrl = `${window.location.origin}${window.location.pathname}`;
+const queryNama = encodeURIComponent(namaFinal).replace(/%2C/g, ','); // Koma sah dalam URI
+const linkVerifikasi = `${baseUrl}?id=${idBaksos}&nama=${encodeURIComponent(namaFinal)}&iduser=${idUser}`;
 
 const elQr = document.getElementById("elQrCode");
 elQr.src        = `https://idi-batam.com/account/seminar/qrcode/php/qr_img.php?d=${encodeURIComponent(linkVerifikasi)}`;
