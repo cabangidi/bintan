@@ -161,7 +161,7 @@
 
             try {
                 // 1. Ambil konfigurasi koordinat sertifikat & spreadsheet_id_peserta dari MySQL
-                const resDb = await fetch(`https://idi-batam.com/idicabang/proses.php?aksi=get_detail_baksos_sertifikat&id=${idBaksos}`);
+                const resDb = await fetch(`${endpoint}/proses.php?aksi=get_detail_baksos_sertifikat&id=${idBaksos}`);
                 const dataDb = await resDb.json();
 
                 if (dataDb.status !== "success" || !dataDb.data || !dataDb.data.spreadsheet_id_peserta) {
