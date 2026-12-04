@@ -216,7 +216,7 @@ urlVerifikasiObj.searchParams.set("id", idBaksos);
 urlVerifikasiObj.searchParams.set("nama", namaFinal);
 urlVerifikasiObj.searchParams.set("iduser", idUser);
                 
-const linkVerifikasi = urlVerifikasiObj.toString();
+const linkVerifikasi = urlVerifikasiObj.toString().replaceAll('&','%26');
 
 const elQr = document.getElementById("elQrCode");
 elQr.src        = `https://idi-batam.com/account/seminar/qrcode/php/qr_img.php?d=${encodeURIComponent(linkVerifikasi)}`;
