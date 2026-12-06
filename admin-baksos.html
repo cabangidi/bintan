@@ -19,7 +19,7 @@
                 <i class="bi bi-shield-lock-fill fs-3"></i>
             </div>
             <h5 class="fw-bold text-dark mb-1">Otorisasi Panel Baksos</h5>
-            <p class="text-muted small mb-0">Masuk menggunakan akun Administrator IDI Cabang</p>
+            <p class="text-muted small mb-0">Masuk menggunakan akun Administrator</p>
         </div>
 
         <div id="alertLoginBaksos" class="small mb-2"></div>
@@ -110,6 +110,34 @@
         });
     }
 })();
+
+window.logoutAdminBaksos = function() {
+    if (!confirm("Keluar dari Panel Admin Baksos?")) return;
+
+    const apiBase = (typeof endpoint !== "undefined" ? endpoint : "https://idi-batam.com/idicabang").replace(/\/*$/, "");
+
+    // 1. Hancurkan sesi PHP di server
+    fetch(`${apiBase}/proses.php?aksi=logout_destroy_session`, {
+        method: "GET",
+        credentials: "include"
+    })
+    .finally(() => {
+        // 2. Bersihkan status login di browser
+        sessionStorage.removeItem("admin_is_logged");
+        sessionStorage.removeItem("admin_nama_user");
+        sessionStorage.removeItem("admin_level");
+
+        // 3. Kunci kembali layar & tampilkan form login
+        const overlay = document.getElementById("overlayLoginAdminBaksos");
+        if (overlay) {
+            overlay.classList.remove("d-none");
+            document.getElementById("formLoginAdminBaksos")?.reset();
+        } else {
+            window.location.reload();
+        }
+    });
+};
+
 </script>
 
     <div class="container my-2">
@@ -117,6 +145,10 @@
         <a href="/index.html" class="btn btn-sm btn-outline-secondary fw-semibold d-inline-flex align-items-center gap-1">
             <i class="bi bi-arrow-left"></i> Kembali ke Master Admin
         </a>
+		<button type="button" class="btn btn-sm btn-outline-danger fw-bold rounded-pill px-3 shadow-sm" onclick="logoutAdminBaksos()">
+    <i class="bi bi-box-arrow-right me-1"></i> Logout
+</button>
+
     </div>  
         <div class="card shadow-sm border-0 mb-4">
             <div class="card-body p-4">
