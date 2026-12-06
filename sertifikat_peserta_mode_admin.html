@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Tata Letak Multi-Elemen (Nama & QR) - Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <style>
+        .certificate-container {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
+            box-shadow: 0 1rem 3rem rgba(0,0,0,0.175);
+            border: 1px solid #dee2e6;
+            user-select: none;
+            box-sizing: border-box;
+        }
+        .certificate-bg {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        .draggable-name {
+            position: absolute;
+            cursor: move;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: bold;
+            color: #1a1a1a;
+            background-color: rgba(255, 193, 7, 0.5);
+            padding: 4px 12px;
+            border: 2px dashed #ffc107;
+            border-radius: 4px;
+            white-space: nowrap;
+            line-height: 1;
+            font-size: 24px;
+            z-index: 100;
+            touch-action: none;
+        }
+        .draggable-qr {
+            position: absolute;
+            cursor: move;
+            background-color: rgba(13, 110, 253, 0.5);
+            padding: 4px;
+            border: 2px dashed #0d6efd;
+            border-radius: 4px;
+            z-index: 101;
+            box-sizing: border-box;
+            touch-action: none;
+        }
+        .draggable-qr img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: #ffffff;
+            padding: 2px;
+        }
+    </style>
+</head>
+<body class="bg-dark text-light">
+
+    <!-- Indikator Loading / Error Awal -->
+    <div id="statusEditorContainer" class="container my-5 text-center">
+        <div class="spinner-border text-warning mb-3" role="status" style="width: 3rem; height: 3rem;"></div>
+        <h5 class="fw-normal text-white-50">Memuat template sertifikat & koordinat dari server...</h5>
+    </div>
+
+    <!-- Kanvas Utama Editor -->
+    <div id="mainEditorContainer" class="container-fluid py-4 d-none">
+        <div class="row mb-3 align-items-center">
+            <div class="col-md-4">
+                <h4 class="fw-bold text-warning mb-1"><i class="bi bi-fullscreen me-2"></i>Editor Multi-Elemen Responsive</h4>
+                <p class="text-white-50 mb-0 small">Kegiatan: <strong id="lblJudulBaksos">-</strong></p>
+            </div>
+            
+            <div class="col-md-3 text-md-center mt-2 mt-md-0">
+                <div class="btn-group shadow-sm" role="group">
+                    <button type="button" class="btn btn-sm btn-outline-warning" onclick="ubahUkuranHuruf(-2)"><i class="bi bi-zoom-out"></i></button>
+                    <span class="btn btn-sm btn-dark disabled text-white fw-bold font-monospace px-3">
+                        Font: <span id="valFont">24</span>px
+                    </span>
+                    <button type="button" class="btn btn-sm btn-outline-warning" onclick="ubahUkuranHuruf(2)"><i class="bi bi-zoom-in"></i></button>
+                </div>
+            </div>
+
+            <div class="col-md-5 mt-2 mt-md-0 d-flex flex-wrap align-items-center justify-content-md-end gap-2">
+                <div class="d-flex flex-column text-end small font-monospace text-white-50">
+                    <div>Nama X: <span id="valX" class="text-warning">0</span>% | Y: <span id="valY" class="text-warning">0</span>%</div>
+                    <div>QR X: <span id="valQrX" class="text-primary">0</span>% | Y: <span id="valQrY" class="text-primary">0</span>%</div>
+                </div>
+                <button type="button" class="btn btn-success fw-bold text-nowrap shadow-sm" id="btnSimpanPosisi" onclick="kunciPosisiSertifikat()">
+                    <i class="bi bi-shield-lock-fill me-1"></i> Simpan Semua Posisi
+                </button>
+            </div>
+        </div>
+        
+        <div class="text-center mb-4">
+            <div class="certificate-container" id="certWrapper">
+                <img src="" alt="Template Sertifikat" class="certificate-bg" id="certImage">
+                
+                <div class="draggable-name" id="nameElement" style="left: 0px; top: 0px; visibility: hidden;">
+                    Nama Peserta
+                </div>
+
+                <div class="draggable-qr" id="qrElement" style="left: 0px; top: 0px; visibility: hidden;">
+                    <img id="qrMockImg" src="" alt="QR Mock Preview">
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="https://idi-batam.com/idicabang//sertifikat_peserta_mode_admin.js"></script>
+</body>
+</html>
