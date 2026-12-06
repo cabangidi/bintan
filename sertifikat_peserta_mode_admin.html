@@ -49,13 +49,14 @@
             box-sizing: border-box;
             touch-action: none;
         }
-        .draggable-qr img {
-            display: block;
-            width: 100%;
-            height: 100%;
+        .draggable-qr img,
+        .draggable-qr canvas {
+            display: block !important;
+            width: 100% !important;
+            height: 100% !important;
             pointer-events: none;
             background: #ffffff;
-            padding: 2px;
+            padding: 3px;
         }
     </style>
 </head>
@@ -103,13 +104,13 @@
                 <div class="draggable-name" id="nameElement" style="left: 0px; top: 0px; visibility: hidden;">
                     Nama Peserta
                 </div>
-
                 <div class="draggable-qr" id="qrElement" style="left: 0px; top: 0px; visibility: hidden;">
-                    <img id="qrMockImg" src="" alt="QR Mock Preview">
+                    <div id="qrMockBox" class="w-100 h-100"></div>
                 </div>
             </div>
         </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
     <script type="module" src="https://idi-batam.com/idicabang//sertifikat_peserta_mode_admin.js"></script>
 </body>
 </html>
