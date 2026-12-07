@@ -20,6 +20,99 @@
             background-color: #fffbeb;
             border-left: 6px solid #d97706;
         }
+		/* =========================================================================
+   RESPONSIVE PRESISI: FORM TAMBAH & EDIT EVENT (MOBILE & TABLET < 768px)
+   ========================================================================= */
+@media (max-width: 767.98px) {
+    /* 1. Rapatkan padding kotak sesi & diskon di layar HP */
+    .box-component,
+    .box-discount {
+        padding: 1rem !important;
+        border-radius: 12px !important;
+    }
+
+    /* 2. Ubah Tabel Matriks 3 Harga Sesi menjadi Kartu Profesi Vertikal */
+    .box-component .table-responsive {
+        overflow: visible !important;
+        border: none !important;
+    }
+    .box-component table,
+    .box-component tbody,
+    .box-component tr,
+    .box-component td {
+        display: block;
+        width: 100%;
+    }
+    .box-component thead {
+        display: none;
+    }
+    .box-component tbody tr {
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+    }
+    .box-component tbody tr:last-child {
+        margin-bottom: 0;
+    }
+    /* Judul Profesi Medis di bagian atas kartu */
+    .box-component tbody td:first-child {
+        text-align: left !important;
+        font-weight: 700 !important;
+        color: #0f172a;
+        background-color: #e2e8f0;
+        padding: 6px 10px;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        border: none !important;
+    }
+    /* Baris Input Harga: Label di kiri, Input angka di kanan */
+    .box-component tbody td:nth-child(2),
+    .box-component tbody td:nth-child(3),
+    .box-component tbody td:nth-child(4) {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 5px 2px;
+        border: none !important;
+        text-align: right !important;
+    }
+    .box-component tbody td:nth-child(2)::before {
+        content: "1. Early Bird (Rp)";
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #b45309;
+    }
+    .box-component tbody td:nth-child(3)::before {
+        content: "2. Normal (Rp)";
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #15803d;
+    }
+    .box-component tbody td:nth-child(4)::before {
+        content: "3. Onsite (Rp)";
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #b91c1c;
+    }
+    .box-component tbody td input[type="number"] {
+        max-width: 145px !important;
+        margin: 0 !important;
+        text-align: right;
+        font-weight: 600;
+    }
+
+    /* 3. Rapikan Baris Narahubung (Kontak Person) di layar HP */
+    .baris-kontak-admin {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 10px !important;
+    }
+}
+
     </style>
 	<script>
     if (sessionStorage.getItem("admin_is_logged") !== "true") {
@@ -30,12 +123,15 @@
 <body class="py-4">
 
 <div class="container-fluid px-4">
-    <!-- LINK KEMBALI KE DASHBOARD -->
-    <div class="mb-3">
-        <a href="admin-dashboard.html" class="btn btn-sm btn-outline-secondary fw-semibold d-inline-flex align-items-center gap-1">
-            <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
-        </a>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-4">
+    <div>
+        <h4 class="fw-bold text-dark mb-1">Konfigurasi Master Event Medis</h4>
+        <p class="text-muted small mb-0">Atur jadwal sesi simposium, workshop, harga profesi, dan skema diskon.</p>
     </div>
+    <a href="admin-dashboard.html" class="btn btn-sm btn-outline-secondary fw-semibold rounded-pill px-3">
+        <i class="bi bi-arrow-left me-1"></i> Kembali ke Dashboard
+    </a>
+</div>
 
     <!-- NOTIFIKASI LOADING AWAL -->
     <div id="loading-overlay" class="alert alert-info text-center shadow-sm border-0 py-4 mb-4">
@@ -202,12 +298,11 @@
         </div>
     </div>
 </div>
-        <!-- TOMBOL SIMPAN FINAL -->
-        <div class="mb-5">
-            <button type="submit" class="btn btn-dark w-100 py-3 fw-bold fs-5 shadow d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="bi bi-cloud-arrow-up-fill"></i> Simpan Perubahan & Sesi Baru
-            </button>
-        </div>
+        <div class="d-grid d-sm-flex justify-content-sm-end gap-2 mt-4">
+    <button type="submit" class="btn btn-primary fw-bold px-4 py-2 rounded-pill shadow-sm">
+        <i class="bi bi-cloud-check-fill me-1"></i> Simpan Konfigurasi Event
+    </button>
+</div>
 
     </form>
 </div>
