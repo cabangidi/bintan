@@ -14,11 +14,15 @@
 <body class="py-4">
 
 <div class="container-fluid px-4">
-    <div class="mb-3">
-        <a href="admin-dashboard.html" class="btn btn-sm btn-outline-secondary fw-semibold d-inline-flex align-items-center gap-1">
-            <i class="bi bi-arrow-left"></i> Kembali ke Dashboard
-        </a>
+    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-4">
+    <div>
+        <h4 class="fw-bold text-dark mb-1">Konfigurasi Master Event Medis</h4>
+        <p class="text-muted small mb-0">Atur jadwal sesi simposium, workshop, harga profesi, dan skema diskon.</p>
     </div>
+    <a href="admin-dashboard.html" class="btn btn-sm btn-outline-secondary fw-semibold rounded-pill px-3">
+        <i class="bi bi-arrow-left me-1"></i> Kembali ke Dashboard
+    </a>
+</div>
     <form id="formMasterEvent" action="simpan-master-complex.php" method="POST">
         
         <!-- CARD 1: INFORMASI UTAMA EVENT -->
@@ -239,12 +243,11 @@
             </div>
         </div>
 
-        <!-- TOMBOL SIMPAN FINAL -->
-        <div class="mb-5">
-            <button type="submit" class="btn btn-dark w-100 py-3 fw-bold fs-5 shadow d-inline-flex align-items-center justify-content-center gap-2">
-                <i class="bi bi-cloud-arrow-up-fill"></i> Simpan Seluruh Konfigurasi Event
-            </button>
-        </div>
+ <div class="d-grid d-sm-flex justify-content-sm-end gap-2 mt-4">
+    <button type="submit" class="btn btn-primary fw-bold px-4 py-2 rounded-pill shadow-sm">
+        <i class="bi bi-cloud-check-fill me-1"></i> Simpan Konfigurasi Event
+    </button>
+</div>
 
     </form>
 </div>
