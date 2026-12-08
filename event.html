@@ -84,6 +84,45 @@ main.container {
     padding-bottom: 5rem; /* Ruang pas agar tulisan paling bawah tidak tertutup sticky checkout bar */
 }
 
+/* Perjelas & Pertegas Tampilan Checkbox Pilihan Komponen Acara */
+.komponen-card {
+    cursor: pointer;
+    transition: all 0.22s ease;
+    border: 2px solid #cbd5e1;
+    background: #ffffff;
+    position: relative;
+}
+.komponen-card:hover {
+    border-color: #10b981;
+    background-color: #f8fafc;
+    transform: translateY(-1px);
+}
+.komponen-card.selected {
+    border-color: #059669;
+    background-color: #ecfdf5;
+    box-shadow: 0 6px 18px rgba(5, 150, 105, 0.16);
+}
+.checkbox-komponen-unik {
+    width: 1.45rem !important;
+    height: 1.45rem !important;
+    border: 2.5px solid #64748b !important;
+    border-radius: 0.45rem !important;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+}
+.checkbox-komponen-unik:checked {
+    background-color: #059669 !important;
+    border-color: #059669 !important;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.18);
+}
+.badge-status-pilih {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
 
         @media (max-width: 767.98px) {
             .hero-event {
