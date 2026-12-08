@@ -105,6 +105,32 @@
         </div>
     </div>
 </div>
+<div class="card border-0 bg-light rounded-3 p-3 mb-4 border-start border-success border-4">
+    <h6 class="fw-bold text-success mb-2">
+        <i class="bi bi-bank2 me-1"></i> Rekening Pembayaran Event
+    </h6>
+    <input type="hidden" name="rekening" id="input-rekening-gabungan">
+    <div class="row g-2">
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold mb-1">Nomor Rekening</label>
+            <input type="text" class="form-control form-control-sm font-monospace" id="rek-nomor-input" 
+                   placeholder="Contoh: 1090012345678" oninput="kompilasiRekeningEvent()">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold mb-1">Nama Bank</label>
+            <input type="text" class="form-control form-control-sm text-uppercase" id="rek-bank-input" 
+                   placeholder="Contoh: MANDIRI / BCA / BSI" oninput="kompilasiRekeningEvent()">
+        </div>
+        <div class="col-md-4">
+            <label class="form-label small fw-semibold mb-1">Atas Nama</label>
+            <input type="text" class="form-control form-control-sm" id="rek-atasnama-input" 
+                   placeholder="Contoh: IDI Cabang Kota Batam" oninput="kompilasiRekeningEvent()">
+        </div>
+    </div>
+    <small class="text-muted d-block mt-1 font-monospace" style="font-size: 0.72rem;">
+        Format tersimpan: <strong id="preview-format-rekening" class="text-dark">-</strong>
+    </small>
+</div>
 <div class="mb-4">
     <label for="headline" class="form-label fw-bold text-secondary">
         <i class="bi bi-megaphone-fill me-1"></i> Tagline Headline Promosi Event:
