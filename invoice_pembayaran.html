@@ -202,64 +202,7 @@
             </button>
         </div>
     </div>
-        <!-- POPUP MODAL INPUT INVOICE SAAT PARAMETER ?inv= KOSONG -->
-    <div class="modal fade" id="modalPopupInputInvoice" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
-                <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title fw-bold">
-                        <i class="bi bi-receipt-cutoff text-warning me-2"></i>Cek Invoice Pembayaran
-                    </h5>
-                </div>
-                <div class="modal-body p-4">
-                    <p class="text-secondary small mb-3">
-                        Silahkan masukkan invoice pembayaran Anda di bawah ini untuk melihat rincian tagihan resmi.
-                    </p>
-
-                    <div class="mb-2">
-                        <label for="popupInputNoInvoice" class="form-label small fw-bold text-dark">Nomor Invoice Pembayaran *</label>
-                        <input type="text" class="form-control font-monospace fw-bold text-uppercase" id="popupInputNoInvoice" 
-                               placeholder="Contoh: INV/EVT12/20261208/A1B2"
-                               onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitPopupInvoice(); }">
-                    </div>
-
-                    <!-- Link Small Lupa Invoice Pembayaran -->
-                    <div class="mb-3 text-end">
-                        <small>
-                            <a href="javascript:void(0)" class="text-decoration-none text-primary fw-semibold" onclick="toggleFormLupaInvoice()">
-                                <i class="bi bi-question-circle me-1"></i>Lupa invoice pembayaran?
-                            </a>
-                        </small>
-                    </div>
-
-                    <!-- Panel Lupa Invoice (Tersembunyi sampai link diklik) -->
-                    <div id="boxLupaInvoice" class="p-3 bg-light rounded-3 border mb-3 d-none">
-                        <label for="popupInputLupaNikWa" class="form-label small fw-bold text-secondary mb-1">
-                            Lacak dengan NIK atau Nomor WhatsApp:
-                        </label>
-                        <div class="input-group input-group-sm">
-                            <input type="text" class="form-control font-monospace" id="popupInputLupaNikWa" placeholder="Masukkan 16 digit NIK / No. WA (812...)">
-                            <button type="button" class="btn btn-primary fw-bold" id="btnLacakLupaInvoice" onclick="lacakLupaInvoiceByNikWa()">
-                                Lacak
-                            </button>
-                        </div>
-                        <small id="statusLupaInvoice" class="d-block mt-1 text-muted" style="font-size: 0.72rem;">
-                            Sistem akan mencocokkan NIK/WhatsApp Anda pada event ini.
-                        </small>
-                    </div>
-
-                    <div class="d-grid gap-2">
-                        <button type="button" class="btn btn-success fw-bold py-2 rounded-pill shadow-sm" onclick="submitPopupInvoice()">
-                            <i class="bi bi-search me-1"></i> Tampilkan Invoice
-                        </button>
-                        <a id="btnBatalPopupInvoice" href="index.html" class="btn btn-outline-secondary btn-sm rounded-pill">
-                            Kembali ke Halaman Event
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+       
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://idi-batam.com/idicabang/invoice_bayar.js" type="module"></script>
